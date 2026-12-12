@@ -66,7 +66,7 @@ mount.
 
 ## Security
 
-The port (3400 — see the project vault's `Ports.md` registry) is published on the LAN so the shell
+The port (3400 — see the maintainer's port registry) is published on the LAN so the shell
 can move to a second machine. Three things stand between that and an open log endpoint:
 
 1. **A bearer token.** `MCP_AUTH_TOKEN`, compared in constant time, from `mcp-server/.env`
@@ -116,7 +116,7 @@ alongside `web`, confirming it reads what `web` writes across the bind mount.
 
 ## Version choice
 
-`@modelcontextprotocol/sdk` v1, matching the reference and the sibling `winged-eye-obsidian` vault
+`@modelcontextprotocol/sdk` v1, matching the reference and the sibling planning-notes MCP
 server, so the MCP servers in this house stay one pattern. `zod` v4 for the same reason — it's a
 runtime schema library, not TypeScript-specific, so porting it needed no adaptation.
 
@@ -129,7 +129,7 @@ art *it* started from). This document only covers what differs for this app.
 
 ## Still open
 
-- **Updating the vault's `Ports.md`** for port 3400 is a manual follow-up, not something this repo
-  can do — the vault MCP tool available to Claude here is read-only.
+- **Updating the maintainer's port registry** for port 3400 is a manual follow-up, not something
+  this repo can do — the planning-notes MCP tool available to Claude here is read-only.
 - **A live tail.** Deliberately not built, same reasoning as the reference: a stream is awkward in
   a request/response agent loop.

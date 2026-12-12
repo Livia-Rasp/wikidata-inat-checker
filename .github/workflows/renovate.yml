@@ -79,7 +79,8 @@ jobs:
           LOG_LEVEL: ${{ inputs.logLevel || 'info' }}
           # Only this repository. Renovate would otherwise try to discover every repository the
           # token can see, which for a personal account is all of them — and the sibling projects
-          # each get their own decision, tracked in the vault, not one made by a token's scope.
+          # each get their own decision, tracked in the maintainer's planning notes, not one made
+          # by a token's scope.
           RENOVATE_REPOSITORIES: ${{ github.repository }}
           # The config is the file in the repo. Stated explicitly so a future global default
           # cannot quietly take precedence.
