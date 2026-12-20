@@ -2,12 +2,7 @@
 
 Guidance for Claude Code (claude.ai/code) when working in this repository.
 
-Project-level ToDos live in the Obsidian vault, not here — query them with `vault_tasks` /
-`vault_overview` (`winged-eye-obsidian` MCP, read-only). **Plans, research and security posture
-are vault plan notes** under `Plans/Wikidata iNat Checker/`, titled `Wikidata iNat Checker – <Topic>`
-(the Findings DB Roadmap, Threat Model, Commons Integration, Commons Upload Design, Link Confidence
-Model); `vault_search` finds them. Edit plan notes directly as part of the work they plan, and
-commit them in the vault separately; never write any other vault note.
+Project notes: `Wikidata iNat Checker`
 
 Keep this file short. Details belong in `docs/`, linked from here.
 
@@ -161,19 +156,19 @@ Rank/status QIDs and the `{{IUCN}}` logic: [dev.md](docs/dev.md#wikidata-qid-ref
   gotchas, the findings store, discovery, search, confirm-vs-verify, SPARQL/CirrusSearch
   patterns, Commons Taxonavigation rules. **Read on demand when debugging or extending.**
 - [`docs/threat-model.md`](docs/threat-model.md) — the threat model for `server/`, every header, limit
-  and environment variable; what is deliberately not done is the vault's *Threat Model* plan note.
-  **Read both before adding any endpoint that writes or talks to an authenticated API.**
+  and environment variable; what is deliberately not done is in the planning notes on the threat
+  model. **Read both before adding any endpoint that writes or talks to an authenticated API.**
 - [`docs/logging.md`](docs/logging.md) — what `server/logger.js` logs and why, the `log = console`
   convention through `lib/`, and `timed()`'s step tracing. [`docs/mcp-server.md`](docs/mcp-server.md)
   — the standalone MCP server that reads those logs, its own threat model. **Read both before
   changing what gets logged, or adding a tool to `mcp-server/`.**
 - [`docs/build-plan.md`](docs/build-plan.md) — the slice ladder for the restructure around
-  `data/findings.db`; each slice's plan and write-up is the vault's *Findings DB Roadmap*. Only 9b
-  (beta-tester access) remains, and OAuth is deliberately outside the plan. The deployment that
-  precedes it — one operator, LAN, plain http — is [`docs/deployment.md`](docs/deployment.md). **Read the roadmap
+  `data/findings.db`; each slice's plan and write-up is in the planning notes on the findings DB
+  roadmap. Only 9b (beta-tester access) remains, and OAuth is deliberately outside the plan. The
+  deployment that precedes it — one operator, LAN, plain http — is [`docs/deployment.md`](docs/deployment.md). **Read the roadmap
   before changing anything about caching, persistence, or the web app.**
 - [`docs/todo.md`](docs/todo.md) — known defects: a **CLI run `SIGKILL`ed stays `running`**
   (Ctrl-C is handled; only the server reconciles the rest). The other known gap, the **scheduled top-up retrying every
   interval** when the taxa index is missing, is accepted and written up in `threat-model.md`.
-- The vault's *Commons Integration* — app-agnostic Commons/iNat/Wikidata recipes, the reference
-  for building further Commons-upload tools.
+- The planning notes on Commons integration — app-agnostic Commons/iNat/Wikidata recipes, the
+  reference for building further Commons-upload tools.

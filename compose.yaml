@@ -208,7 +208,8 @@ services:
     # Published on the LAN, unlike `web`'s loopback-only port — the whole point of Streamable
     # HTTP here is a shell that may later run on a different machine on the network. The token
     # (MCP_AUTH_TOKEN below) and the Host allowlist stand in for the network-level restriction
-    # `web` gets from staying on 127.0.0.1. Port 3400 is registered in the vault's Ports.md.
+    # `web` gets from staying on 127.0.0.1. Port 3400 is registered in the maintainer's port
+    # registry.
     ports:
       - "3400:3400"
 
